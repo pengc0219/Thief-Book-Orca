@@ -1,0 +1,74 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "id": "thief-book",
+  "name": "Thief-Book",
+  "version": "0.1.0",
+  "description": "摸鱼阅读器：状态栏迷你模式 + 侧边栏完整阅读面板，快捷键翻页、老板键隐藏、自动翻页。",
+  "author": { "name": "tal" },
+  "license": "MIT",
+  "engines": { "orca": ">=1.4.300" },
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "reader",
+        "title": "Thief-Book",
+        "icon": "book",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "commands": [
+      { "id": "thiefBook.next", "title": "Thief-Book: 下一页" },
+      { "id": "thiefBook.prev", "title": "Thief-Book: 上一页" },
+      { "id": "thiefBook.boss", "title": "Thief-Book: 老板键（显示/隐藏）" }
+    ],
+    "keybindings": [
+      { "command": "thiefBook.next", "key": "Mod+Alt+ArrowRight" },
+      { "command": "thiefBook.prev", "key": "Mod+Alt+ArrowLeft" },
+      { "command": "thiefBook.boss", "key": "Mod+Alt+H" }
+    ],
+    "statusBarItems": [
+      {
+        "id": "reader",
+        "text": "",
+        "icon": "book",
+        "tone": "neutral",
+        "tooltip": "Thief-Book 阅读中 · 点击翻到下一页",
+        "command": "thiefBook.next"
+      }
+    ],
+    "settings": [
+      {
+        "key": "novelPath",
+        "title": "小说 TXT 路径",
+        "description": "本地 txt 文件的绝对路径，如 /Users/tal/Books/novel.txt",
+        "type": "string",
+        "placeholder": "/Users/tal/Books/novel.txt"
+      },
+      {
+        "key": "charsPerPage",
+        "title": "每页字数",
+        "type": "integer",
+        "default": 60,
+        "minimum": 10,
+        "maximum": 500
+      },
+      {
+        "key": "autoSeconds",
+        "title": "自动翻页间隔（秒，0 关闭）",
+        "type": "number",
+        "default": 0,
+        "minimum": 0,
+        "maximum": 600
+      }
+    ]
+  },
+  "capabilities": [
+    { "kind": "storage:own" },
+    { "kind": "settings:own" }
+  ]
+}
